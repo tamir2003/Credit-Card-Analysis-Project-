@@ -13,72 +13,74 @@
 -- SETUP : Create Database & Table
 -- ----------------------------------------------------------------------------------------------------------------------------
 
---CREATE DATABASE ccdb;
---GO
+CREATE DATABASE ccdb;
+GO
 
---USE ccdb;
---GO
+USE ccdb;
+GO
 
 
---CREATE TABLE dbo.gold_credit_data (
+CREATE TABLE dbo.gold_credit_data (
 --    -- Identifiers / Text
---    Client_Num                VARCHAR(50),
---    Customer_Age              INT,
---    Gender                    VARCHAR(10),
---    Dependent_Count           INT,
---    Education_Level           VARCHAR(50),
---    Marital_Status            VARCHAR(20),
---    state_cd                  VARCHAR(10),
---    Zipcode                   VARCHAR(20),
---    Car_Owner                 VARCHAR(5),
---    House_Owner               VARCHAR(5),
---    Personal_loan             VARCHAR(5),
---    contact                   VARCHAR(30),
---    Customer_Job              VARCHAR(50),
---    Income                    BIGINT,
---    Cust_Satisfaction_Score   INT,
---    Card_Category             VARCHAR(20),
---    Annual_Fees               INT,
---    Activation_30_Days        INT,
---    Customer_Acq_Cost         INT,
---    Week_Start_Date           DATETIME,
---    Week_Num                  INT,
---    Qtr                       VARCHAR(5),
---    current_year              INT,
---    Credit_Limit              FLOAT,
---    Total_Revolving_Bal       BIGINT,
---    Total_Trans_Amt           BIGINT,
---    Total_Trans_Vol           INT,
---    Avg_Utilization_Ratio     FLOAT,
---    Use_Chip                  VARCHAR(20),    -- spaces replaced with underscore
---    Exp_Type                  VARCHAR(30),    -- spaces replaced with underscore
---    Interest_Earned           FLOAT,
---    Delinquent_Acc            INT,
---    month                     INT,
---    avg_amt_per_txn           FLOAT,
---    utilization_pct           FLOAT,
---    available_credit          FLOAT,
---    Interest_Pct_in_Spending  FLOAT,
---    income_group              VARCHAR(20),
---    spend_segment             VARCHAR(20),
---    Age_Group                 VARCHAR(20),
---    utilization_risk          VARCHAR(20),
---    high_risk_customer        INT,
---    satisfaction_level        VARCHAR(20)
---);
+    Client_Num                VARCHAR(50),
+    Customer_Age              INT,
+    Gender                    VARCHAR(10),
+    Dependent_Count           INT,
+    Education_Level           VARCHAR(50),
+    Marital_Status            VARCHAR(20),
+    state_cd                  VARCHAR(10),
+    Zipcode                   VARCHAR(20),
+    Car_Owner                 VARCHAR(5),
+    House_Owner               VARCHAR(5),
+    Personal_loan             VARCHAR(5),
+    contact                   VARCHAR(30),
+    Customer_Job              VARCHAR(50),
+    Income                    BIGINT,
+    Cust_Satisfaction_Score   INT,
+    Card_Category             VARCHAR(20),
+    Annual_Fees               INT,
+    Activation_30_Days        INT,
+    Customer_Acq_Cost         INT,
+    Week_Start_Date           DATETIME,
+    Week_Num                  INT,
+    Qtr                       VARCHAR(5),
+    current_year              INT,
+    Credit_Limit              FLOAT,
+    Total_Revolving_Bal       BIGINT,
+    Total_Trans_Amt           BIGINT,
+    Total_Trans_Vol           INT,
+    Avg_Utilization_Ratio     FLOAT,
+    Use_Chip                  VARCHAR(20),    -- spaces replaced with underscore
+    Exp_Type                  VARCHAR(30),    -- spaces replaced with underscore
+    Interest_Earned           FLOAT,
+    Delinquent_Acc            INT,
+    month                     INT,
+    avg_amt_per_txn           FLOAT,
+    utilization_pct           FLOAT,
+    available_credit          FLOAT,
+    Interest_Pct_in_Spending  FLOAT,
+    income_group              VARCHAR(20),
+    spend_segment             VARCHAR(20),
+    Age_Group                 VARCHAR(20),
+    utilization_risk          VARCHAR(20),
+    high_risk_customer        INT,
+    satisfaction_level        VARCHAR(20)
+);
 
---BULK INSERT dbo.gold_credit_data
---FROM 'C:\SQL2021\gold_credit_data.csv'
---WITH (
---    FORMAT          = 'CSV',
---    FIRSTROW        = 2,                  -- skip header row
---    FIELDTERMINATOR = ',',
---    ROWTERMINATOR   = '\n',
---    TABLOCK,                              -- table-level lock = faster
---    MAXERRORS       = 10                  -- allow up to 10 bad rows before aborting
---);
+BULK INSERT dbo.gold_credit_data
+FROM 'C:\SQL2021\gold_credit_data.csv'
+WITH (
+    FORMAT          = 'CSV',
+    FIRSTROW        = 2,                  -- skip header row
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR   = '\n',
+    TABLOCK,                              -- table-level lock = faster
+    MAXERRORS       = 10                  -- allow up to 10 bad rows before aborting
+);
 
---select top 10 * from dbo.gold_credit_data
+Select top 100 * from dbo.gold_credit_data
+Select Count(*) As Total_rows 
+from dbo.gold_credit_data
 
 
 
